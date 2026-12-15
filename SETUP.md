@@ -40,7 +40,7 @@ Then try the model once: `python3 ask.py`. You should see a one-line reply from 
 |---|---|
 | `python3: command not found` | on Windows use `py`; otherwise install Python |
 | `No API key` | `.env` is missing or the key line is empty; redo step 3 and 4 |
-| an error with `429` | your free quota for that model is used up. Wait 60 seconds, or set `GEMINI_MODEL=gemini-flash-latest` (a different model has its own free quota) in `.env` |
+| an error with `429` | your free quota for that model is used up. Wait 60 seconds, or set `GEMINI_MODEL=gemini-3.1-flash-lite` or `gemini-3-flash-preview` (a different model has its own free quota) in `.env` |
 | an error with `503` or "high demand" | the model is busy; wait a minute and retry |
 | `403` or `401` | the key is wrong or restricted; make a new one |
 

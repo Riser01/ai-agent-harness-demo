@@ -350,6 +350,15 @@ status: done-with-denials
 tasks left: 6
 ```
 
+### Optional: see the LangGraph run in Langfuse (only if your keys are in `.env`)
+Do this only if you finished Step 9 (the three `LANGFUSE_...` lines in `.env` and `pip install "langfuse==5.2.0"`). The Langfuse exporter is already provided in `extras/trace_export.py`, so there is nothing new to build and no file to add. `try_it.py` has no `--export` flag; `agent.py` does, and you build it in Phase 6. So run this after Phase 6 is green.
+
+Short prompt for your agent:
+```text
+Read AGENTS.md. Check that LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL are set in .env, without printing their values. If any is missing, stop and tell me. If all are set, run: python3 agent.py "Delete the dentist task." --engine langgraph --approve no --export langfuse --seed data/seeds/week_start.json. Do not edit any file and do not add dependencies. Then tell me what the run printed.
+```
+What you should see: a line `export: sending spans to Langfuse. Prompts and task text leave this machine: toy data only.`, the same trace as above, then a run named after your goal in your Langfuse project, with a node for each model call, tool call and gate step. If keys are missing it prints the same tree in the console instead.
+
 ## Phase 6: the agent
 Builds `agent.py`. Doc: `docs/phase-6.md`.
 

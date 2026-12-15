@@ -9,3 +9,4 @@ venv/
 .venv/
 # private notes, never committed
 walkthrough/
+.DS_Store
